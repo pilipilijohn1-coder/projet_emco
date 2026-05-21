@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        EMCo SARL
+        {% endblock %}
+    </title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+    href="{% static 'main/css/style.css' %}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header id="main-header">
+
+        <div id="top-bar">
+
+            <span>
+                <strong>
+                    Entreprise Moderne de Construction
+                </strong>
+            </span>
+
+            <span>contact@emco.cd</span>
+
+            <span>www.emco.org</span>
+
+        </div>
+
+        <div id="navbar">
+
+            <div class="header-card">
+
+                <img src="/static/main/images/logo.jpg"
+                alt="Logo">
+
+                <h5>
+                    Entreprise Moderne <br>
+                    de Construction
+                </h5>
+
+                <button class="hamburger"
+                onclick="toggleMenu()">
+                    ☰
+                </button>
+
+            </div>
+
+            <nav id="menu">
+
+                <ul>
+
+                    <li>
+                        <a href="{% url 'accueil' %}">
+                            Accueil
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'services' %}">
+                            Services
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'realisations' %}">
+                            Réalisations
+                        </a>
+                    </li>
+
+                    <!-- <li>
+                        <a href="{% url 'contact' %}">
+                            Contact
+                        </a>
+                    </li> -->
+
+                    <li>
+                        <a href="{% url 'propos' %}">
+                            À propos
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- CONTENU -->
+    <main>
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-card">
+
+                <h2>Contact</h2>
+
+                <ul>
+                    <li>www.emco.org</li>
+                    <li>emco.sarl@gmail.com</li>
+                    <li>+243971416187</li>
+                </ul>
+
+            </div>
+
+            <div class="footer-card">
+
+                <h2>Réseaux sociaux</h2>
+
+                <ul class="social-links">
+
+                    <li>
+                        <i class="fa-brands fa-facebook"></i>
+                        <a href="#">
+                            Facebook
+                        </a>
+                    </li>
+
+                    <li>
+                        <i class="fa-brands fa-instagram"></i>
+                        <a href="#">
+                            Instagram
+                        </a>
+                    </li>
+
+                    <li>
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <a href="#">
+                            WhatsApp
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="footer-card">
+
+                <h2>Newsletter</h2>
+
+                <form class="newsletter-form">
+
+                    <input type="email"
+                    placeholder="Votre email">
+
+                    <button type="submit">
+                        Envoyer
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+
+            <p>
+                &copy; 2025 EMCo SARL.
+                Tous droits réservés.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- JS -->
+    <script src="{% static 'main/js/script.js' %}"></script>
+
+</body>
+</html>

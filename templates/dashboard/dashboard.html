@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard | EMCo
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <div class="dashboard-header">
+        <h1>Dashboard EMCo</h1>
+        <p>
+            Gestion des services,
+            réalisations et contacts.
+        </p>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h2>{{ total_services }}</h2>
+            <p>Services</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ total_realisations }}</h2>
+            <p>Réalisations</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ total_contacts }}</h2>
+            <p>Messages Clients</p>
+        </div>
+
+        <div class="dashboard-links">
+
+            <a href="{% url 'services_dashboard' %}"
+            class="dashboard-btn">
+
+                Gérer les Services
+
+            </a>
+
+            <a href="{% url 'realisations_dashboard' %}"
+            class="dashboard-btn">
+
+                Gérer les Réalisations
+
+            </a>
+
+            <a href="{% url 'messages_dashboard' %}"
+            class="dashboard-btn">
+
+                Messages Clients
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+    <div class="recent-section">
+
+        <h2>
+            Derniers messages clients
+        </h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for contact in derniers_contacts %}
+
+                <tr>
+                    <td>{{ contact.nom }}</td>
+                    <td>{{ contact.email }}</td>
+                    <td>{{ contact.service }}</td>
+                    <td>
+                        {{ contact.date_creation|date:"d/m/Y" }}
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="{% url 'logout' %}" class="logout-btn">Déconnexion</a>
+
+</section>
+
+{% endblock %}

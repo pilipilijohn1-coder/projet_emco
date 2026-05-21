@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Gestion Réalisations
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <div class="dashboard-header">
+
+        <h1>Gestion des Réalisations</h1><br><br>
+
+        <a href="{% url 'ajouter_realisation' %}"
+           class="btn-dashboard">
+
+            Ajouter une réalisation
+
+        </a><br><br><br>
+        {% for realisation in realisations %}
+        <a class="btn-dashboard" href="{% url 'galerie_realisation' realisation.id %}">
+            Galerie
+        </a>
+        {% endfor %}
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Image</th>
+                <th>Titre</th>
+                <th>Lieu</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for realisation in realisations %}
+
+            <tr>
+
+                <td>
+
+                    <img
+                    src="{{ realisation.image_principale.url }}"
+                    width="100">
+
+                </td>
+
+                <td>
+                    {{ realisation.titre }}
+                </td>
+
+                <td>
+                    {{ realisation.lieu }}
+                </td>
+
+                <td>
+                    {{ realisation.date_realisation }}
+                </td>
+
+                <td>
+
+                    <a href="{% url 'modifier_realisation' realisation.id %}" class="btn-dashboard">
+                        Modifier
+                    </a>
+
+                    |
+
+                    <a href="{% url 'supprimer_realisation' realisation.id %}" class="btn-dashboard">
+                        Supprimer
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</section>
+
+{% endblock %}

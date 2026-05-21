@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Nos Réalisations | EMCo
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="realisation-hero">
+
+    <div class="hero-overlay">
+
+        <h1>
+            Nos Réalisations
+        </h1>
+
+        <p>
+            Découvrez les différents chantiers
+            réalisés par EMCo avec professionnalisme,
+            innovation et qualité.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- REALISATIONS -->
+<section class="realisation-container">
+
+    {% for realisation in realisations %}
+
+    <div class="realisation-card">
+
+        <!-- IMAGE -->
+        <div class="realisation-image">
+
+            <img
+                src="{{ realisation.image_principale.url }}"
+                alt="{{ realisation.titre }}"
+                onclick="openLightbox(this)"
+            >
+
+        </div>
+        <div id="lightbox">
+
+            <span class="close-lightbox"
+                onclick="closeLightbox()">
+
+                ×
+
+            </span>
+
+            <img id="lightbox-img">
+
+        </div>
+
+        <!-- CONTENU -->
+        <div class="realisation-content">
+
+            <h2>
+                {{ realisation.titre }}
+            </h2>
+
+            <span class="location">
+                📍 {{ realisation.lieu }}
+            </span>
+
+            <p>
+                {{ realisation.description|truncatewords:25 }}
+            </p>
+
+
+            <!-- SERVICES -->
+            <div class="service-tags">
+
+                {% for service in realisation.services.all %}
+
+                    <span>
+                        {{ service.nom }}
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- BOUTON -->
+            <a
+                href="{% url 'detail_realisation' realisation.slug %}"
+                class="btn-realisation"
+            >
+                Voir le projet
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

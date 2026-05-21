@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Galerie Réalisation
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <div class="dashboard-header">
+
+        <h1>
+            Galerie :
+            {{ realisation.titre }}
+        </h1>
+        <br><br>
+        <a href="{% url 'ajouter_image_realisation' realisation.id %}"
+           class="btn-dashboard">
+
+            Ajouter une image
+
+        </a>
+
+    </div>
+
+    <div class="gallery-grid">
+
+        {% for image in images %}
+
+        <div class="gallery-card">
+
+            <img src="{{ image.image.url }}">
+
+            <h3>
+                {{ image.titre }}
+            </h3>
+
+            <a href="{% url 'supprimer_image_realisation' image.id %}"
+               class="delete-btn">
+
+                Supprimer
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

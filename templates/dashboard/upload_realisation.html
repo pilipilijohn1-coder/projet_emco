@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Upload Images
+{% endblock %}
+
+{% block content %}
+
+<section class="upload-page">
+
+    <div class="upload-card">
+
+        <h1>
+            Upload Images Réalisation
+        </h1>
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label>
+                    Réalisation
+                </label>
+
+                {{ form.realisation }}
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Titre
+                </label>
+
+                {{ form.titre }}
+
+            </div>
+
+            <div class="drop-zone"
+                 id="dropZone">
+
+                <p>
+                    Glissez les images ici
+                </p>
+
+                <input type="file"
+                       name="images"
+                       id="imagesInput"
+                       multiple
+                       hidden>
+
+                <button type="button"
+                        id="browseBtn">
+
+                    Choisir Images
+
+                </button>
+
+            </div>
+
+            <div id="previewContainer"
+                 class="preview-container">
+
+            </div>
+
+            <button type="submit"
+                    class="upload-btn">
+
+                Enregistrer
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

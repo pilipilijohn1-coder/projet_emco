@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Nos Services | EMCo
+{% endblock %}
+
+{% block content %}
+
+<!-- INTRO -->
+<section class="services-intro">
+
+    <h1>
+        L'Art de bâtir et d'Aménager avec EMCo
+    </h1>
+
+    <p>
+        Chez EMCo, nous mettons notre savoir-faire
+        au service des projets les plus ambitieux.
+        Découvrez notre gamme complète de prestations,
+        conçues pour apporter modernité,
+        fonctionnalité et esthétique à chaque espace.
+    </p>
+
+</section>
+
+<!-- SERVICES -->
+<section class="services-container">
+
+    {% for service in services %}
+    <div class="service-card">
+
+        <img src="{{ service.image_principale.url}}"
+        alt="{{ service.nom}}">
+
+        <h2>{{service.nom}} </h2>
+
+        <p>
+            {{service.description|truncatewords:20}}
+        </p>
+
+        <a href="{% url 'service_detail' service.slug %}">
+            Voir plus
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

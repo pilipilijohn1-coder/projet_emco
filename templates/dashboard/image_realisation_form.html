@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Ajouter image
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <div class="form-container">
+
+        <h1>
+            Ajouter image :
+            {{ realisation.titre }}
+        </h1>
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit"
+                    class="btn-dashboard">
+
+                Enregistrer
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

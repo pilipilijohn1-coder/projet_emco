@@ -1,0 +1,354 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ realisation.titre }} | EMCo
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="detail-hero">
+
+    <img
+        src="{{ realisation.image_principale.url }}"
+        alt="{{ realisation.titre }}"
+    >
+
+    <div class="detail-overlay">
+
+        <h1>
+            {{ realisation.titre }}
+        </h1>
+
+        <p>
+            📍 {{ realisation.lieu }}
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- DETAILS -->
+<section class="detail-container">
+
+    <!-- DESCRIPTION -->
+    <div class="detail-description">
+
+        <h2>
+            Description du projet
+        </h2>
+
+        <p>
+            {{ realisation.description }}
+        </p>
+
+    </div>
+
+
+    <!-- SERVICES -->
+    <div class="detail-services">
+
+        <h2>
+            Services effectués
+        </h2>
+
+        <div class="service-tags">
+
+            {% for service in realisation.services.all %}
+
+                <span>
+                    {{ service.nom }}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FILTER -->
+<section class="gallery-filter">
+
+    <button
+        class="filter-btn active"
+        data-filter="all"
+    >
+        Tous
+    </button>
+
+    {% for service in realisation.services.all %}
+
+        <button
+            class="filter-btn"
+            data-filter="{{ service.slug }}"
+        >
+            {{ service.nom }}
+        </button>
+
+    {% endfor %}
+
+</section>
+
+
+<!-- GALLERY -->
+<section class="gallery-container">
+
+    {% for image in realisation.images.all %}
+
+    <div
+        class="gallery-item"
+
+        data-services="{% for service in realisation.services.all %}{{ service.slug }} {% endfor %}"
+    >
+
+        <img
+            src="{{ image.image.url }}"
+            alt="{{ image.titre }}"
+
+            onclick="openLightbox(
+                '{{ image.image.url }}',
+                {{ forloop.counter0 }}
+            )"
+        >
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+<!-- SECTION CTA contact -->
+<section class="project-contact">
+
+    <div class="project-contact-content">
+
+        <h2>
+            Vous avez un projet similaire ?
+        </h2>
+
+        <p>
+            Contactez EMCo dès aujourd’hui
+            pour obtenir un devis professionnel
+            et personnalisé.
+        </p><br><br><br><br>
+
+        <a
+            href="{% url 'contact' %}"
+            class="btn-dashboard" style="justify-content: center; align-items: center;"
+        >
+            Demander un devis
+        </a> <br><br><br>
+
+    </div>
+
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+
+    <span
+        class="close-lightbox"
+        onclick="closeLightbox()"
+    >
+        ×
+    </span>
+
+    <span
+        class="lightbox-arrow prev"
+        onclick="changeImage(-1)"
+    >
+        ❮
+    </span>
+
+    <img
+        id="lightbox-img"
+        src=""
+        alt=""
+    >
+
+    <span
+        class="lightbox-arrow next"
+        onclick="changeImage(1)"
+    >
+        ❯
+    </span>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+let currentIndex = 0;
+
+const galleryImages = Array.from(
+    document.querySelectorAll(
+        '.gallery-item img'
+    )
+);
+
+
+/* =========================
+OPEN LIGHTBOX
+========================= */
+
+function openLightbox(
+    imageUrl,
+    index
+){
+
+    currentIndex = index;
+
+    document.getElementById(
+        'lightbox'
+    ).style.display = 'flex';
+
+    document.getElementById(
+        'lightbox-img'
+    ).src = imageUrl;
+}
+
+
+/* =========================
+CLOSE LIGHTBOX
+========================= */
+
+function closeLightbox(){
+
+    document.getElementById(
+        'lightbox'
+    ).style.display = 'none';
+}
+
+
+/* =========================
+CHANGE IMAGE
+========================= */
+
+function changeImage(direction){
+
+    currentIndex += direction;
+
+    if(currentIndex < 0){
+
+        currentIndex =
+            galleryImages.length - 1;
+    }
+
+    if(
+        currentIndex >= galleryImages.length
+    ){
+
+        currentIndex = 0;
+    }
+
+    document.getElementById(
+        'lightbox-img'
+    ).src =
+        galleryImages[currentIndex].src;
+}
+
+
+/* =========================
+FILTERS
+========================= */
+
+const filterButtons =
+    document.querySelectorAll(
+        '.filter-btn'
+    );
+
+const galleryItems =
+    document.querySelectorAll(
+        '.gallery-item'
+    );
+
+
+filterButtons.forEach(button => {
+
+    button.addEventListener(
+        'click',
+        () => {
+
+            filterButtons.forEach(
+                btn => btn.classList.remove(
+                    'active'
+                )
+            );
+
+            button.classList.add(
+                'active'
+            );
+
+            const filter =
+                button.dataset.filter;
+
+            galleryItems.forEach(item => {
+
+                if(
+                    filter === 'all'
+                ){
+
+                    item.style.display =
+                        'block';
+                }
+
+                else if(
+
+                    item.dataset.services
+                        .split(' ')
+                        .includes(filter)
+
+                ){
+
+                    item.style.display =
+                        'block';
+                }
+
+                else{
+
+                    item.style.display =
+                        'none';
+                }
+
+            });
+
+        }
+    );
+
+});
+
+
+/* =========================
+CLOSE LIGHTBOX WITH ESC
+========================= */
+
+document.addEventListener(
+    'keydown',
+    function(event){
+
+        if(event.key === 'Escape'){
+
+            closeLightbox();
+        }
+
+        if(event.key === 'ArrowRight'){
+
+            changeImage(1);
+        }
+
+        if(event.key === 'ArrowLeft'){
+
+            changeImage(-1);
+        }
+
+    }
+);
+
+</script>
+
+{% endblock %}

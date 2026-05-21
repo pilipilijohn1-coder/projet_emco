@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Connexion
+{% endblock %}
+
+{% block content %}
+
+<section class="login-page">
+
+    <div class="login-card">
+
+        <h1>
+            Connexion Dashboard
+        </h1>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label>
+                    Nom utilisateur
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Mot de passe
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    required
+                >
+
+            </div>
+
+            <button type="submit">
+
+                Connexion
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

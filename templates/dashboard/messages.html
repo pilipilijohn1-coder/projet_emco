@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Messages Clients
+{% endblock %}
+
+{% block content %}
+
+<section class="messages-dashboard">
+
+    <!-- LISTE -->
+
+    <div class="messages-list">
+
+        <h2>Messages</h2>
+
+        {% for message in messages %}
+
+        <a href="?message={{ message.id }}"
+           class="message-item
+           {% if not message.lu %}
+           unread
+           {% endif %}">
+
+            <h3>{{ message.nom }}</h3>
+
+            <p>{{ message.service }}</p>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- DETAILS -->
+
+    <div class="message-details">
+
+        {% if selected_message %}
+
+        <h2>{{ selected_message.nom }}</h2>
+
+        <p>
+            <strong>Email :</strong>
+            {{ selected_message.email }}
+        </p>
+
+        <p>
+            <strong>Téléphone :</strong>
+            {{ selected_message.telephone }}
+        </p>
+
+        <p>
+            <strong>Service :</strong>
+            {{ selected_message.service }}
+        </p>
+
+        <hr>
+
+        <p>
+            {{ selected_message.message }}
+        </p>
+
+        {% else %}
+
+        <div class="empty-message">
+
+            <h2>
+                Sélectionnez un message
+            </h2>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

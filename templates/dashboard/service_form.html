@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <div class="form-container">
+
+        <h1>Ajouter / Modifier Service</h1>
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit"
+                    class="btn-dashboard">
+
+                Enregistrer
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
